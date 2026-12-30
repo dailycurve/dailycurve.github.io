@@ -1,7 +1,7 @@
 // The two calculators. Everything is computed in the page.
-import { trace } from '/curve.js?e9f9d302';
+import { draw as plot } from '/plot.js?b5712f45';
 
-const DAY = 86400000, css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const DAY = 86400000;
 const form = document.querySelector('[data-calc]'), answer = document.querySelector('[data-answer]');
 const detail = document.querySelector('[data-detail]'), canvas = document.querySelector('canvas');
 const plain = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
@@ -9,40 +9,7 @@ const day = new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year:
 const short = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const parse = text => { const value = Number(String(text).trim().replace(/\s/g, '').replace(',', '.')); return String(text).trim() !== '' && Number.isFinite(value) ? value : null; };
 
-/** Lines of [x, y] points in the units of the values. */
-function draw(lines, labels) {
-  const box = canvas.getBoundingClientRect(), dense = Math.min(3, devicePixelRatio || 1), c = canvas.getContext('2d');
-  canvas.width = Math.round(box.width * dense); canvas.height = Math.round(box.height * dense);
-  c.scale(dense, dense);
-  const all = lines.flatMap(line => line.points), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
-  if (!all.length) return;
-  c.font = `13px ${css('--face')}`;
-  let low = Math.min(...ys), high = Math.max(...ys);
-  const pad = (high - low || Math.abs(low) || 1) * .1; low -= pad; high += pad;
-  const rough = (high - low) / 4, power = 10 ** Math.floor(Math.log10(rough)), gap = power * [1, 2, 2.5, 5, 10].find(f => f * power >= rough);
-  const texts = []; for (let v = Math.ceil(low / gap) * gap; v <= high; v += gap) texts.push(v);
-  const side = Math.max(...texts.map(v => c.measureText(plain.format(v)).width)) + 14;
-  const left = 6, right = box.width - side, top = 10, bottom = box.height - 30, first = Math.min(...xs), span = Math.max(...xs) - first || 1;
-  const X = x => left + (x - first) / span * (right - left - 8), Y = y => bottom - (y - low) / (high - low) * (bottom - top);
-  c.textBaseline = 'middle'; c.lineWidth = 1;
-  for (const v of texts) {
-    c.globalAlpha = .18; c.strokeStyle = css('--muted'); c.beginPath(); c.moveTo(0, Math.round(Y(v)) + .5); c.lineTo(right, Math.round(Y(v)) + .5); c.stroke();
-    c.globalAlpha = 1; c.fillStyle = css('--muted'); c.fillText(plain.format(Math.abs(v) < gap / 1e6 ? 0 : v), right + 12, Y(v));
-  }
-  for (const [x, text] of labels) {
-    const half = c.measureText(text).width / 2;
-    c.textAlign = 'center'; c.fillText(text, Math.min(right - half, Math.max(half, X(x))), box.height - 10); c.textAlign = 'left';
-  }
-  c.lineCap = c.lineJoin = 'round';
-  for (const line of lines) {
-    if (!line.points.length) continue;
-    const spots = line.points.map(([x, y]) => [X(x), Y(y)]);
-    c.strokeStyle = css(line.color); c.lineWidth = line.width; c.globalAlpha = line.alpha ?? 1; c.setLineDash(line.dash ?? []);
-    c.beginPath(); (line.dash ? spots : trace(spots)).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); c.setLineDash([]);
-    if (line.end) { c.fillStyle = css('--dot'); c.beginPath(); c.arc(...spots.at(-1), 6, 0, 7); c.fill(); }
-    c.globalAlpha = 1;
-  }
-}
+const draw = (lines, labels) => plot(canvas, lines, labels, plain);
 
 const kinds = {
   average() {
