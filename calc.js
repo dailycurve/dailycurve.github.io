@@ -33,13 +33,14 @@ const kinds = {
       [[0, '1'], [values.length - 1, String(values.length)]]);
   },
   weeks() {
-    const { days } = readDays(form.elements.values.value), table = document.querySelector('[data-weeks]'), round = v => (Math.round(v * 100) / 100), signed = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${plain.format(Math.abs(round(v)))}`;
-    weekly(table, days, v => plain.format(round(v)), signed);
+    const { days } = readDays(form.elements.values.value), table = document.querySelector('[data-weeks]'), one = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const tenth = v => one.format(v), signed = v => { const text = tenth(Math.abs(v)); return `${text === '0.0' ? '' : v > 0 ? '+' : '−'}${text}`; };
+    weekly(table, days, tenth, signed);
     const weeks = []; for (let i = 0; i < days.length; i += 7) { const known = days.slice(i, i + 7).filter(v => v !== null); if (known.length >= 3) weeks.push(mean(known)); }
     if (!weeks.length) { answer.textContent = 'Enter at least three days of one week.'; detail.textContent = ''; return draw([], []); }
-    const last = weeks.at(-1), before = weeks.at(-2);
-    answer.textContent = `${plain.format(round(last))} on average`;
-    detail.textContent = before === undefined ? 'Add a second week to see the change.' : `The week before it was ${plain.format(round(before))}. That is ${signed(last - before)}, or ${signed((last - before) / before * 100)}%.`;
+    const last = weeks.at(-1), before = weeks.at(-2), share = before === undefined ? 0 : (last - before) / before * 100;
+    answer.textContent = `${tenth(last)} on average this week`;
+    detail.textContent = before === undefined ? 'Add a second week to see the change.' : `The week before it was ${tenth(before)}. That is ${signed(last - before)}, or ${share > 0 ? '+' : share < 0 ? '−' : ''}${Math.abs(share).toFixed(2)}% of your weight.`;
     draw([{ points: days.map((v, i) => [i, v]).filter(p => p[1] !== null), color: '--line', width: 2, alpha: .38 }, { points: sevenDays(days), color: '--average', width: 4, end: true }], [[0, '1'], [days.length - 1, String(days.length)]]);
   },
   pace() {
