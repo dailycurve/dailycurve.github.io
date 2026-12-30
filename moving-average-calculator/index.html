@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving average calculator with a chart</title>
+<meta name="description" content="Paste your numbers and see their simple or exponential moving average as a curve. Works in the page, nothing is uploaded.">
+<link rel="canonical" href="https://dailycurve.github.io/moving-average-calculator/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#eaf0ff">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Daily Curve"><meta property="og:url" content="https://dailycurve.github.io/moving-average-calculator/">
+<meta property="og:title" content="Moving average calculator with a chart"><meta property="og:description" content="Paste your numbers and see their simple or exponential moving average as a curve. Works in the page, nothing is uploaded."><meta property="og:image" content="https://dailycurve.github.io/pictures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?570991ba"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Moving average calculator with a chart", "headline": "Moving average calculator with a chart", "url": "https://dailycurve.github.io/moving-average-calculator/", "description": "Paste your numbers and see their simple or exponential moving average as a curve. Works in the page, nothing is uploaded.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Daily Curve", "url": "https://dailycurve.github.io/"}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="module" src="/calc.js?ed42b62b"></script>
+</head>
+<body>
+<header class="top">
+<a class="home" href="/"><img src="/icon.svg" alt="" width="36" height="36">Daily Curve</a>
+<nav><a href="/graph-widget-themes/">Themes</a><a href="/goal-pace-calculator/">Goal pace</a><a href="/moving-average-calculator/">Moving average</a></nav>
+</header>
+<main class="page"><h1>Moving average calculator</h1>
+<p class="lead">Paste a column of numbers. The thick curve is the average, the thin one is what you wrote down.</p>
+<div class="calc">
+<form data-calc="average">
+<label>Values, one per line, oldest first<textarea name="values" spellcheck="false">31
+44
+18
+52
+40
+27
+61
+38
+47
+22
+58
+63
+35
+49
+70
+41
+56
+74
+52
+66</textarea></label>
+<div class="pair"><label>Window<input name="window" value="7" inputmode="numeric"></label>
+<label>Kind<select name="kind"><option value="simple">Simple</option><option value="exponential">Exponential</option></select></label></div>
+<label>Averages<textarea name="result" readonly style="min-height:6rem"></textarea></label>
+<button class="get" type="button" data-copy-result style="border:0;cursor:pointer">Copy the averages</button>
+</form>
+<div><output class="answer" data-answer></output><p class="detail" data-detail></p><canvas role="img" aria-label="The values and their moving average"></canvas></div>
+</div>
+<h2>What it calculates</h2>
+<p>A simple moving average is the mean of the last few values. With a window of 7, the average on day 7 covers days 1 to 7, the next one covers days 2 to 8, and so on. That is why the first six days have no average yet.</p>
+<p>An exponential moving average starts with your first value and then moves a part of the way toward each new one. The part is 2 ÷ (window + 1), so with a window of 7 it is a quarter. Recent values count more and old ones fade out instead of dropping off at once.</p>
+<h2>Which window should I use?</h2>
+<p>For something you write down daily, 7 is a good start: every average then holds one Monday, one Saturday and so on, and the rhythm of the week disappears. A window of 28 shows slow changes and reacts late. If the curve still jumps about, the window is too short. If it hardly notices a real change, it is too long.</p>
+<h2>By hand or in a spreadsheet</h2>
+<p>Take 31, 44, 18, 52, 40, 27 and 61. Their sum is 273 and 273 ÷ 7 = 39, so 39 is the first 7-day average. In a spreadsheet with values in column B, write <b>=AVERAGE(B1:B7)</b> next to the seventh row and fill it down.</p>
+<div class="next"><p>Daily Curve draws this average over your own entries, in an Android widget that updates each time you log a value.</p><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=en&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dmoving-average-calculator">Get it on Google Play</a></div>
+</main>
+<footer class="foot">
+<div><h2>Daily Curve</h2><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=en&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter">Get it on Google Play</a></div>
+<ul><li><a href="/graph-on-android-home-screen/">A graph on your home screen</a></li><li><a href="/track-and-graph-alternative/">Compared with Track &amp; Graph</a></li><li><a href="/goal-pace-calculator/">Goal pace calculator</a></li><li><a href="/graph-widget-themes/">Graph widget themes</a></li><li><a href="/moving-average-calculator/">Moving average calculator</a></li><li><a href="https://maistomegejas.github.io/daily-curve-privacy/">Privacy policy</a></li></ul>
+<ul class="langs" aria-label="Languages"><li><a href="/" hreflang="en" lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/id/" hreflang="id" lang="id">Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/th/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul>
+<small>© 2026 Neverprod Studio. Google Play and Android are trademarks of Google LLC.</small>
+</footer>
+</body>
+</html>
