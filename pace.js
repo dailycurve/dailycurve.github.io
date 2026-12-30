@@ -57,7 +57,7 @@ function length(phase, form, box, canvas) {
   answer.textContent = weeks[0] === weeks[1] ? say(words.about, { from: weeks[0] }) : say(words.weeks, { from: weeks[0], to: weeks[1] });
   const month = range.map(part => `${plain.format(now * (1 + part) ** 4)} ${unit}`);
   detail.textContent = [say(words.until, { from: at[0], to: at[1] }), quick > 4 ? say(words.month, { from: month[0], to: month[1] }) : '',
-    real && real.share * range[1] > 0 ? say(words.arrive, { date: date.format(today + Math.ceil(Math.log(goal / now) / Math.log(1 + real.share) * 7) * DAY) }) : ''].join(' ').replace('..', '.').trim();
+    real && real.share * range[1] > 0 ? say(words.arrive, { date: date.format(today + Math.ceil(Math.log(goal / now) / Math.log(1 + real.share) * 7) * DAY) }) : ''].join(' ').replace(/\.\./g, '.').trim();
   const path = (part, w) => Array.from({ length: 25 }, (_, i) => [i / 24 * w, now * (1 + part) ** (i / 24 * w)]);
   draw(canvas, [{ points: path(range[0], long), color: '--average', width: 3 }, { points: path(range[1], quick), color: '--line', width: 4, end: true }], [[0, '0'], [long, String(weeks[1])]], plain);
 }

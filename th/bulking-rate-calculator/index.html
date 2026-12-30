@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" href="/fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?4c171b5f"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "คำนวณความเร็วบัลค์", "url": "https://dailycurve.github.io/th/bulking-rate-calculator/", "description": "วางน้ำหนักที่ชั่งแล้วดูว่าช่วงบัลค์น้ำหนักขึ้นจริงสัปดาห์ละเท่าไร เร็วหรือช้าเกินไปไหม และเหลืออีกกี่สัปดาห์ถึงเป้าหมาย", "inLanguage": "th", "author": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "publisher": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "dateModified": "2026-12-30", "isPartOf": {"@type": "WebSite", "name": "Daily Curve", "url": "https://dailycurve.github.io/"}, "citation": ["https://www.mdpi.com/2075-4663/7/7/154", "https://rippedbody.com/how-to-bulk/", "https://macrofactor.com/bulking-calculator/", "https://doi.org/10.1007/s00421-015-3175-z"], "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Daily Curve", "item": "https://dailycurve.github.io/th/"}, {"@type": "ListItem", "position": 2, "name": "คำนวณความเร็วบัลค์", "item": "https://dailycurve.github.io/th/bulking-rate-calculator/"}]}]</script><script type="module" src="/pace.js?f4b426ed"></script>
+<link rel="stylesheet" href="/site.css?60c76dcb"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "คำนวณความเร็วบัลค์", "url": "https://dailycurve.github.io/th/bulking-rate-calculator/", "description": "วางน้ำหนักที่ชั่งแล้วดูว่าช่วงบัลค์น้ำหนักขึ้นจริงสัปดาห์ละเท่าไร เร็วหรือช้าเกินไปไหม และเหลืออีกกี่สัปดาห์ถึงเป้าหมาย", "inLanguage": "th", "author": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "publisher": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "dateModified": "2026-12-30", "isPartOf": {"@type": "WebSite", "name": "Daily Curve", "url": "https://dailycurve.github.io/"}, "citation": ["https://www.mdpi.com/2075-4663/7/7/154", "https://rippedbody.com/how-to-bulk/", "https://macrofactor.com/bulking-calculator/", "https://doi.org/10.1007/s00421-015-3175-z"], "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Daily Curve", "item": "https://dailycurve.github.io/th/"}, {"@type": "ListItem", "position": 2, "name": "คำนวณความเร็วบัลค์", "item": "https://dailycurve.github.io/th/bulking-rate-calculator/"}]}]</script><script type="module" src="/pace.js?bc94af03"></script>
 </head>
 <body>
 <header class="top">
@@ -25,15 +25,70 @@
 <p class="lead">ตั้งเป้าเพิ่ม 0.25–0.5% ของน้ำหนักตัวต่อสัปดาห์ หรือ 0.1–0.25% ถ้าคุณเล่นมานาน วางน้ำหนักที่ชั่งแล้วดูความเร็วจริง โดยไม่มีการแกว่งรายวัน</p>
 <div class="calc" data-pace="rate" data-phase="bulk">
 <form><div class="pair phase"><label>ระดับการฝึก<select name="level"><option value="0">เริ่มต้นหรือปานกลาง</option><option value="1">ขั้นสูง</option></select></label><label>หน่วย<select name="unit"><option value="kg">กก.</option><option value="lb">ปอนด์</option></select></label></div>
-<label>น้ำหนัก วันละหนึ่งค่า เริ่มจากเก่าสุด ไม่ต้องใส่สัปดาห์แรกของช่วงบัลค์<textarea name="values" spellcheck="false" autocomplete="off" dir="ltr"></textarea></label><small>วันไหนไม่ได้ชั่ง ให้เว้นบรรทัดว่างไว้ สิ่งที่คุณพิมพ์จะอยู่ในหน้านี้เท่านั้น</small></form>
-<div><p class="mark" data-example>นี่คือตัวอย่าง วางน้ำหนักของคุณแทนได้เลย</p><output class="answer" data-answer></output><p class="detail" data-detail></p><canvas role="img" aria-label="น้ำหนักที่ชั่ง ค่าเฉลี่ย 7 วัน และช่วงปกติ"></canvas><p class="legend"><span class="days">น้ำหนักที่ชั่ง</span><span class="average">ค่าเฉลี่ย 7 วัน</span><span class="range">ช่วงปกติ</span></p><p class="on"><a href="#widget">เก็บเส้นนี้ไว้บนหน้าจอหลัก</a></p><table class="weeks"><thead><tr><th scope="col">สัปดาห์</th><th scope="col">ค่าเฉลี่ย</th><th scope="col">เปลี่ยนแปลง</th></tr></thead><tbody data-weeks></tbody></table></div>
+<label>น้ำหนัก วันละหนึ่งค่า เริ่มจากเก่าสุด ไม่ต้องใส่สัปดาห์แรกของช่วงบัลค์<textarea name="values" spellcheck="false" autocomplete="off" dir="ltr">72.2
+71.5
+72.4
+72.7
+72.0
+71.6
+72.3
+72.8
+72.0
+72.8
+71.7
+72.6
+
+72.4
+73.2
+72.2
+72.7
+73.4
+72.2
+72.6
+73.1
+72.2
+73.3
+73.0
+72.7
+73.5
+72.6
+73.3
+73.0
+73.8
+73.4
+72.7
+73.6
+73.0
+73.9
+73.2
+72.8
+73.9
+73.6
+73.2
+74.1
+73.7
+73.4
+74.1
+74.0
+73.3
+74.4
+73.7
+73.5
+74.3
+74.5
+73.4
+74.2
+74.5
+73.9
+74.4</textarea></label><small>วันไหนไม่ได้ชั่ง ให้เว้นบรรทัดว่างไว้ สิ่งที่คุณพิมพ์จะอยู่ในหน้านี้เท่านั้น</small></form>
+<div><p class="mark" data-example>นี่คือตัวอย่าง วางน้ำหนักของคุณแทนได้เลย</p><output class="answer" data-answer>+0.3 กก. ต่อสัปดาห์</output><p class="detail" data-detail>เท่ากับ 0.41% ของน้ำหนักตัวต่อสัปดาห์ คลาดเคลื่อน ±0.1% ความเร็วกำลังดีสำหรับบัลค์ 0.25%–0.5% ต่อสัปดาห์</p><canvas role="img" aria-label="น้ำหนักที่ชั่ง ค่าเฉลี่ย 7 วัน และช่วงปกติ"></canvas><p class="legend"><span class="days">น้ำหนักที่ชั่ง</span><span class="average">ค่าเฉลี่ย 7 วัน</span><span class="range">ช่วงปกติ</span></p><p class="on"><a href="#widget">เก็บเส้นนี้ไว้บนหน้าจอหลัก</a></p><table class="weeks"><thead><tr><th scope="col">สัปดาห์</th><th scope="col">ค่าเฉลี่ย</th><th scope="col">เปลี่ยนแปลง</th></tr></thead><tbody data-weeks><tr><th>1</th><td>72.1 กก.</td><td></td></tr><tr><th>2</th><td>72.4 กก.</td><td>+0.28</td></tr><tr><th>3</th><td>72.8 กก.</td><td>+0.39</td></tr><tr><th>4</th><td>72.9 กก.</td><td>+0.17</td></tr><tr><th>5</th><td>73.3 กก.</td><td>+0.4</td></tr><tr><th>6</th><td>73.5 กก.</td><td>+0.16</td></tr><tr><th>7</th><td>73.8 กก.</td><td>+0.27</td></tr><tr><th>8</th><td>74.2 กก.</td><td>+0.4</td></tr></tbody></table></div>
 </div>
-<h2>บัลค์ควรเพิ่มน้ำหนักเร็วแค่ไหน</h2><p>ผู้เริ่มต้นและระดับปานกลางควรเพิ่มประมาณ 0.25–0.5% ของน้ำหนักตัวต่อสัปดาห์ คนที่เล่นขั้นสูงสร้างกล้ามได้ช้ากว่า เราจึงใช้ 0.1–0.25% ซึ่งปัดจากคู่มือของ Ripped Body และ MacroFactor ถ้าคุณฝึกสม่ำเสมอมาหลายปีและน้ำหนักที่ยกเพิ่มช้าลงแล้ว ให้นับว่าอยู่ขั้นสูง คิดเป็นเดือนคือประมาณ 1–2% หรือ 0.4–1% สำหรับขั้นสูง สำหรับน้ำหนักของคุณ แต่ละสัปดาห์คือ:</p><div class="scroll"><table><thead><tr><th scope="col">น้ำหนักตัว</th><th scope="col">เริ่มต้นหรือปานกลาง</th><th scope="col">ขั้นสูง</th></tr></thead><tbody><tr><th scope="row">60 กก.</th><td>0.15–0.3 กก.</td><td>0.06–0.15 กก.</td></tr><tr><th scope="row">70 กก.</th><td>0.18–0.35 กก.</td><td>0.07–0.18 กก.</td></tr><tr><th scope="row">80 กก.</th><td>0.2–0.4 กก.</td><td>0.08–0.2 กก.</td></tr><tr><th scope="row">90 กก.</th><td>0.23–0.45 กก.</td><td>0.09–0.23 กก.</td></tr><tr><th scope="row">100 กก.</th><td>0.25–0.5 กก.</td><td>0.1–0.25 กก.</td></tr></tbody></table></div><p class="care">แหล่งอ้างอิง: <a href="https://www.mdpi.com/2075-4663/7/7/154">Iraki et al., 2019</a>, <a href="https://rippedbody.com/how-to-bulk/">Ripped Body</a>, <a href="https://macrofactor.com/bulking-calculator/">MacroFactor</a></p><h2>บัลค์เร็วเกินไปหรือเปล่า</h2><p>เร็วเกินไปถ้าค่าเฉลี่ย 7 วันขึ้นเกิน 0.5% ของน้ำหนักตัวต่อสัปดาห์ หรือ 0.25% สำหรับขั้นสูง ต่อเนื่องหกถึงแปดสัปดาห์ เพราะน้ำหนักที่เพิ่มจะเป็นไขมันมากขึ้น อีกสัญญาณคือรอบเอวใหญ่ขึ้นแต่น้ำหนักที่ยกหยุดนิ่ง กินน้อยลงนิดหน่อยแล้วเช็กใหม่ในอีกสี่สัปดาห์ โดยคร่าวๆ 100 กิโลแคลอรีต่อวันเปลี่ยนความเร็วประมาณ 0.1 กก. ต่อสัปดาห์ เช้าที่หนักวันเดียวไม่ได้บอกอะไร</p>
+<h2>บัลค์ควรเพิ่มน้ำหนักเร็วแค่ไหน</h2><p>ผู้เริ่มต้นและระดับปานกลางควรเพิ่มประมาณ 0.25–0.5% ของน้ำหนักตัวต่อสัปดาห์ คนที่เล่นขั้นสูงสร้างกล้ามได้ช้ากว่า เราจึงใช้ 0.1–0.25% ซึ่งเป็นช่วงที่ระมัดระวังของคำแนะนำจาก Ripped Body และ MacroFactor ถ้าคุณฝึกสม่ำเสมอมาหลายปีและน้ำหนักที่ยกเพิ่มช้าลงแล้ว ให้นับว่าอยู่ขั้นสูง คิดเป็นเดือนคือประมาณ 1–2% หรือ 0.4–1% สำหรับขั้นสูง สำหรับน้ำหนักของคุณ แต่ละสัปดาห์คือ:</p><div class="scroll"><table><thead><tr><th scope="col">น้ำหนักตัว</th><th scope="col">เริ่มต้นหรือปานกลาง</th><th scope="col">ขั้นสูง</th></tr></thead><tbody><tr><th scope="row">60 กก.</th><td>0.15–0.3 กก.</td><td>0.06–0.15 กก.</td></tr><tr><th scope="row">70 กก.</th><td>0.18–0.35 กก.</td><td>0.07–0.18 กก.</td></tr><tr><th scope="row">80 กก.</th><td>0.2–0.4 กก.</td><td>0.08–0.2 กก.</td></tr><tr><th scope="row">90 กก.</th><td>0.23–0.45 กก.</td><td>0.09–0.23 กก.</td></tr><tr><th scope="row">100 กก.</th><td>0.25–0.5 กก.</td><td>0.1–0.25 กก.</td></tr></tbody></table></div><p class="care">แหล่งอ้างอิง: <a href="https://www.mdpi.com/2075-4663/7/7/154">Iraki et al., 2019</a>, <a href="https://rippedbody.com/how-to-bulk/">Ripped Body</a>, <a href="https://macrofactor.com/bulking-calculator/">MacroFactor</a></p><h2>บัลค์เร็วเกินไปหรือเปล่า</h2><p>เร็วเกินไปถ้าค่าเฉลี่ย 7 วันขึ้นเกิน 0.5% ของน้ำหนักตัวต่อสัปดาห์ หรือ 0.25% สำหรับขั้นสูง ต่อเนื่องหกถึงแปดสัปดาห์ เพราะน้ำหนักที่เพิ่มจะเป็นไขมันมากขึ้น อีกสัญญาณคือรอบเอวใหญ่ขึ้นแต่น้ำหนักที่ยกหยุดนิ่ง กินน้อยลงนิดหน่อยแล้วเช็กใหม่ในอีกสี่สัปดาห์ โดยคร่าวๆ 100 กิโลแคลอรีต่อวันเปลี่ยนความเร็วประมาณ 0.1 กก. ต่อสัปดาห์ เช้าที่หนักวันเดียวไม่ได้บอกอะไร</p>
 <h2>ควรบัลค์นานแค่ไหน</h2><p>ด้วยความเร็วปกติ การเพิ่ม 5% ของน้ำหนักตัวใช้เวลาประมาณ 10–20 สัปดาห์ และ 10% ประมาณ 19–38 สัปดาห์ คนขั้นสูงใช้เวลาอย่างน้อยสองเท่า หยุดเมื่อถึงน้ำหนักเป้าหมาย หรือเร็วกว่านั้นถ้ารอบเอวใหญ่ขึ้นเกินที่คุณต้องการ</p>
 <div class="calc" data-pace="length" data-phase="bulk">
 <form><div class="pair"><label>น้ำหนักตอนนี้<input name="now" value="72" inputmode="decimal"></label><label>น้ำหนักเป้าหมาย<input name="goal" value="76" inputmode="decimal"></label></div>
 <div class="pair phase"><label>ระดับการฝึก<select name="level"><option value="0">เริ่มต้นหรือปานกลาง</option><option value="1">ขั้นสูง</option></select></label><label>หน่วย<select name="unit"><option value="kg">กก.</option><option value="lb">ปอนด์</option></select></label></div></form>
-<div><output class="answer" data-answer></output><p class="detail" data-detail></p><canvas role="img" aria-label="ทางช้าและทางเร็วสู่น้ำหนักเป้าหมาย"></canvas></div>
+<div><output class="answer" data-answer>11 ถึง 22 สัปดาห์</output><p class="detail" data-detail>เสร็จระหว่าง 16 มีนาคม 2570 ถึง 31 พฤษภาคม 2570 หลังสี่สัปดาห์ ค่าเฉลี่ยควรอยู่ที่ 72.7 กก. ถึง 73.5 กก.</p><canvas role="img" aria-label="ทางช้าและทางเร็วสู่น้ำหนักเป้าหมาย"></canvas></div>
 </div>
 <div class="next keep" id="widget"><div><h2>ดูการบัลค์บนหน้าจอหลัก</h2><p>Daily Curve วาดความเร็วที่วางไว้เป็นเส้น และน้ำหนักของคุณอยู่ข้างๆ ในวิดเจ็ตบนหน้าจอหลักของ Android ค่าเฉลี่ยอยู่เหนือเส้นแปลว่าขึ้นเร็วกว่าแผน อยู่ใต้เส้นแปลว่ายังกินเพิ่มได้ คุณเห็นมันทุกครั้งที่หยิบโทรศัพท์ จึงรู้ตัวเร็วเมื่อเริ่มออกนอกเส้น</p>
 <ol><li>สร้างตัวติดตามน้ำหนัก ใส่น้ำหนักเป้าหมายและวันที่จากเครื่องคำนวณ เส้นประคือความเร็วที่คุณวางไว้ และแอปจะแสดงเป็นค่าต่อสัปดาห์</li><li>เปิดค่าเฉลี่ย 7 วัน เพื่อไม่ให้มื้อเย็นเค็มๆ มื้อเดียวทำให้คุณตกใจ</li><li>เพิ่มวิดเจ็ต ตอนเช้าแตะ พิมพ์น้ำหนัก แล้วบันทึก</li></ol></div>
@@ -48,7 +103,7 @@
 </main>
 <footer class="foot">
 <div><h2>Daily Curve</h2><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=th&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Dfooter-th">ดาวน์โหลดได้ที่ Google Play</a></div>
-<ul><li><a href="/th/weight-tracker-widget/">วิดเจ็ตน้ำหนักสำหรับ Android</a></li><li><a href="/th/bulking-rate-calculator/">คำนวณความเร็วบัลค์</a></li><li><a href="/th/cutting-rate-calculator/">คำนวณความเร็วคัท</a></li><li><a href="/th/weight-loss-graph/">กราฟลดน้ำหนัก</a></li><li><a href="/th/weight-loss-goal-calculator/">คำนวณเวลาลดน้ำหนัก</a></li><li><a href="/graph-on-android-home-screen/" hreflang=en>A graph on your home screen</a></li><li><a href="/about/" hreflang=en>About</a></li><li><a href="/track-and-graph-alternative/" hreflang=en>Compared with Track &amp; Graph</a></li><li><a href="/goal-pace-calculator/" hreflang=en>Goal pace calculator</a></li><li><a href="/graph-widget-themes/" hreflang=en>Graph widget themes</a></li><li><a href="/moving-average-calculator/" hreflang=en>Moving average calculator</a></li><li><a href="/weekly-weight-average-calculator/" hreflang=en>Weekly weight average calculator</a></li><li><a href="/weight-tracker-apps-with-widget/" hreflang=en>Weight apps with a widget</a></li><li><a href="https://maistomegejas.github.io/daily-curve-privacy/">นโยบายความเป็นส่วนตัว</a></li></ul>
+<ul><li><a href="/th/weight-tracker-widget/">วิดเจ็ตน้ำหนักสำหรับ Android</a></li><li><a href="/th/bulking-rate-calculator/">คำนวณความเร็วบัลค์</a></li><li><a href="/th/cutting-rate-calculator/">คำนวณความเร็วคัท</a></li><li><a href="/th/weight-loss-graph/">กราฟลดน้ำหนัก</a></li><li><a href="/th/weight-loss-goal-calculator/">คำนวณเวลาลดน้ำหนัก</a></li><li><a href="/graph-on-android-home-screen/" hreflang=en>A graph on your home screen</a></li><li><a href="/about/" hreflang=en>About</a></li><li><a href="/track-and-graph-alternative/" hreflang=en>Compared with Track &amp; Graph</a></li><li><a href="/goal-pace-calculator/" hreflang=en>Goal pace calculator</a></li><li><a href="/graph-widget-themes/" hreflang=en>Graph widget themes</a></li><li><a href="/moving-average-calculator/" hreflang=en>Moving average calculator</a></li><li><a href="/printable-weight-loss-chart/" hreflang=en>Printable weight loss chart</a></li><li><a href="/weekly-weight-average-calculator/" hreflang=en>Weekly weight average calculator</a></li><li><a href="/weight-tracker-apps-with-widget/" hreflang=en>Weight apps with a widget</a></li><li><a href="https://maistomegejas.github.io/daily-curve-privacy/">นโยบายความเป็นส่วนตัว</a></li></ul>
 <ul class="langs" aria-label="ภาษา"><li><a href="/bulking-rate-calculator/" hreflang="en" lang="en">English</a></li><li><a href="/es/calculadora-volumen-muscular/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/calculateur-prise-de-masse/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt-br/calculadora-bulking/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ru/bulking-rate-calculator/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/de/aufbauphasen-rechner/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/calcolatore-fase-di-massa/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/bulken-calculator/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/kalkulator-na-mase/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/uk/bulking-rate-calculator/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/lt/mases-auginimo-skaiciuokle/" hreflang="lt" lang="lt">Lietuvių</a></li><li><a href="/tr/bulk-hesaplama/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ar/bulking-rate-calculator/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/bulking-rate-calculator/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/id/kalkulator-bulking/" hreflang="id" lang="id">Indonesia</a></li><li><a href="/vi/tinh-toc-do-bulking/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/th/bulking-rate-calculator/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ja/bulking-rate-calculator/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/bulking-rate-calculator/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-tw/bulking-rate-calculator/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul>
 <small>© 2026 Neverprod Studio. Google Play and Android are trademarks of Google LLC.</small>
 </footer>

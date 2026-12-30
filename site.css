@@ -216,3 +216,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 .calc button.get { margin-top: 1.4rem; border: 0; cursor: pointer; }
 .calc .weeks { margin-top: 2rem; }
 @media (max-width: 760px) { .shots, .facts { grid-template-columns: minmax(0, 1fr); } }
+.page img.sheet { width: min(100%, 420px); height: auto; margin-top: 1.8rem; border-radius: 6px; box-shadow: 0 1px 2px #0002, 0 12px 40px #0002; }
+.page > .act { flex-wrap: wrap; gap: 12px; }
+.phases > .line { display: block; max-width: 44rem; margin-top: -1rem; color: var(--muted); }

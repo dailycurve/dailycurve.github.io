@@ -8,15 +8,16 @@ const plain = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 const exact = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 const date = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const box = document.querySelector('[data-goal]'), form = box.querySelector('form'), canvas = box.querySelector('canvas');
-const [answer, detail] = ['answer', 'detail'].map(name => box.querySelector(`[data-${name}]`));
+const [answer, detail, low] = ['answer', 'detail', 'low'].map(name => box.querySelector(`[data-${name}]`));
 const { now, goal, unit } = form.elements, day = form.elements.date;
 // The slow and the fast end of the pace that the CDC names, a week. Nobody is sent faster than 1% of the body weight.
 const PACE = { kg: [.5, 1], lb: [1, 2] };
+const height = cm => language === 'en' && unit.value === 'lb' ? `${Math.floor(Math.ceil(cm / 2.54) / 12)}′${Math.ceil(cm / 2.54) % 12}″` : new Intl.NumberFormat(locale, { style: 'unit', unit: 'centimeter' }).format(cm);
 const pace = (unit, weight) => { const fast = Math.min(PACE[unit][1], weight / 100); return [Math.min(PACE[unit][0], fast * .6), fast]; };
 
 function update() {
   const from = parse(now.value), to = parse(goal.value), name = words[unit.value];
-  if (from === null || to === null || to >= from) { answer.textContent = words.differ; detail.textContent = ''; return draw(canvas, [], [], plain); }
+  if (from === null || to === null || to >= from) { answer.textContent = words.differ; detail.textContent = ''; low.hidden = true; return draw(canvas, [], [], plain); }
   const [slow, fast] = pace(unit.value, from), local = new Date(), today = Date.UTC(local.getFullYear(), local.getMonth(), local.getDate()), left = from - to, quick = left / fast, slowly = left / slow, at = weeks => date.format(today + Math.ceil(weeks * 7) * DAY);
   const mark = (kind, value) => Object.assign(document.createElement('span'), { className: kind, textContent: say(words.week, { value: `${exact.format(value)} ${name}` }) });
   box.querySelector('[data-legend]').replaceChildren(mark('fast', fast), mark('average', slow));
@@ -33,7 +34,11 @@ function update() {
       lines.unshift({ points: [[0, from], [own, to]], color: '--dot', width: 3, dash: [6, 7] }); end = Math.max(end, own);
     }
   }
-  detail.textContent = text;
+  detail.textContent = text.replace(/\.\./g, '.'); // some languages end a date with a full stop
+  // The page does not know how tall someone is, so it says for whom this goal is too light: a body mass index under 18.5.
+  const tall = Math.ceil(Math.sqrt((unit.value === 'lb' ? to / POUND : to) / 18.5) * 100);
+  low.hidden = tall > 185;
+  if (!low.hidden) low.textContent = say(words.low, { goal: `${plain.format(to)} ${name}`, height: height(tall) });
   draw(canvas, lines, [[0, '0'], [end, String(Math.ceil(end))]], plain);
 }
 

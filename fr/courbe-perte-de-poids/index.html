@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" href="/fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?4c171b5f"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Courbe de perte de poids", "url": "https://dailycurve.github.io/fr/courbe-perte-de-poids/", "description": "Collez vos pesées et obtenez votre courbe de poids : un graphique gratuit avec moyenne sur 7 jours, poids visé et moyennes par semaine. À enregistrer en image.", "inLanguage": "fr", "author": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "publisher": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "dateModified": "2026-12-30", "isPartOf": {"@type": "WebSite", "name": "Daily Curve", "url": "https://dailycurve.github.io/"}, "citation": ["https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html", "https://doi.org/10.1016/S0140-6736(11)60812-X"], "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Daily Curve", "item": "https://dailycurve.github.io/fr/"}, {"@type": "ListItem", "position": 2, "name": "Courbe de perte de poids", "item": "https://dailycurve.github.io/fr/courbe-perte-de-poids/"}]}]</script><script type="module" src="/graph.js?5f2689bc"></script>
+<link rel="stylesheet" href="/site.css?60c76dcb"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Courbe de perte de poids", "url": "https://dailycurve.github.io/fr/courbe-perte-de-poids/", "description": "Collez vos pesées et obtenez votre courbe de poids : un graphique gratuit avec moyenne sur 7 jours, poids visé et moyennes par semaine. À enregistrer en image.", "inLanguage": "fr", "author": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "publisher": {"@type": "Organization", "name": "Neverprod Studio", "url": "https://dailycurve.github.io/"}, "dateModified": "2026-12-30", "isPartOf": {"@type": "WebSite", "name": "Daily Curve", "url": "https://dailycurve.github.io/"}, "citation": ["https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html", "https://doi.org/10.1016/S0140-6736(11)60812-X"], "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Daily Curve", "item": "https://dailycurve.github.io/fr/"}, {"@type": "ListItem", "position": 2, "name": "Courbe de perte de poids", "item": "https://dailycurve.github.io/fr/courbe-perte-de-poids/"}]}]</script><script type="module" src="/graph.js?5f2689bc"></script>
 </head>
 <body>
 <header class="top">
@@ -25,19 +25,74 @@
 <p class="lead">Collez vos poids et voyez les progrès de votre régime en graphique : chaque pesée, la moyenne sur 7 jours et le poids visé. Gratuit, en ligne, et rien n’est envoyé.</p>
 <div class="calc" data-graph>
 <form><div class="pair"><label>Unité<select name="unit"><option value="kg">kg</option><option value="lb">lb</option></select></label><label>Poids visé, si vous en avez un<input name="goal" value="78" inputmode="decimal" autocomplete="off"></label></div>
-<label>Poids, un par ligne, du plus ancien au plus récent. Les dates sont facultatives.<textarea name="values" spellcheck="false" autocomplete="off" dir="ltr"></textarea></label><small>Laissez une ligne vide pour un jour manqué. Ce que vous saisissez reste sur cette page.</small></form>
-<div><p class="mark" data-example>C’est un exemple. Collez vos propres pesées à la place.</p><output class="answer" data-answer></output><p class="detail" data-detail></p><canvas role="img" aria-label="Votre poids au fil du temps, sa moyenne sur 7 jours et le poids visé"></canvas>
+<label>Poids, un par ligne, du plus ancien au plus récent. Les dates sont facultatives.<textarea name="values" spellcheck="false" autocomplete="off" dir="ltr">84,2
+83,4
+84,1
+84,3
+83,5
+83,0
+83,6
+83,9
+83,0
+83,6
+82,5
+83,3
+
+82,8
+83,4
+82,3
+82,7
+83,3
+82,0
+82,2
+82,6
+81,6
+82,5
+82,1
+81,7
+82,4
+81,4
+81,9
+81,5
+82,1
+81,7
+80,9
+81,6
+80,9
+81,6
+80,8
+80,3
+81,3
+80,9
+80,3
+81,1
+80,6
+80,1
+80,7
+80,5
+79,7
+80,7
+79,8
+79,5
+80,1
+80,3
+79,1
+79,7
+79,9
+79,1
+79,5</textarea></label><small>Laissez une ligne vide pour un jour manqué. Ce que vous saisissez reste sur cette page.</small></form>
+<div><p class="mark" data-example>C’est un exemple. Collez vos propres pesées à la place.</p><output class="answer" data-answer>-4,1 kg jusqu’ici</output><p class="detail" data-detail></p><canvas role="img" aria-label="Votre poids au fil du temps, sa moyenne sur 7 jours et le poids visé"></canvas>
 <p class="legend"><span class="days">Pesées</span><span class="average">Moyenne sur 7 jours</span><span class="range">Poids visé</span></p>
 <button class="get" type="button" data-save>Enregistrer l’image</button>
-<table class="weeks"><thead><tr><th scope="col">Semaine</th><th scope="col">Moyenne</th><th scope="col">Écart</th></tr></thead><tbody data-weeks></tbody></table></div>
+<table class="weeks"><thead><tr><th scope="col">Semaine</th><th scope="col">Moyenne</th><th scope="col">Écart</th></tr></thead><tbody data-weeks><tr><th>1</th><td>83,7 kg</td><td></td></tr><tr><th>2</th><td>83,2 kg</td><td>-0,55</td></tr><tr><th>3</th><td>82,6 kg</td><td>-0,54</td></tr><tr><th>4</th><td>81,9 kg</td><td>-0,7</td></tr><tr><th>5</th><td>81,5 kg</td><td>-0,47</td></tr><tr><th>6</th><td>80,8 kg</td><td>-0,71</td></tr><tr><th>7</th><td>80,1 kg</td><td>-0,61</td></tr><tr><th>8</th><td>79,7 kg</td><td>-0,47</td></tr></tbody></table></div>
 </div>
-<h2>Comment faire un graphique de perte de poids ?</h2><p>Copiez vos poids depuis un carnet, une application ou un tableur et collez-les ci-dessus, un par ligne. Avec une date devant, par exemple 2026-12-30 84,2, le graphique garde les écarts entre les jours et les remet dans l’ordre. Ajoutez votre poids visé et enregistrez l’image.</p><h2>À quoi ressemble une courbe de perte de poids normale ?</h2><p>Elle est en dents de scie et s’aplatit avec le temps. La première semaine baisse souvent vite, car le corps perd de l’eau. Ensuite, les personnes qui perdent environ 0,5 à 1 kg par semaine gardent plus souvent leur résultat que celles qui vont plus vite. Plus tard la courbe s’incurve, car un corps plus léger dépense moins. La moitié de l’effet de manger moins met environ un an à se voir. <cite><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC</a>, <a href="https://doi.org/10.1016/S0140-6736(11)60812-X">Hall et al., 2011</a></cite></p><p class="more"><a href="/fr/calculateur-perte-de-poids/">Calculateur de perte de poids</a><a href="/fr/calculateur-seche-musculation/">Calculateur de sèche en musculation</a></p><h2>Palier de poids : pourquoi ma courbe est-elle plate ?</h2><p>Une ou deux semaines plates ne disent pas grand-chose, car l’eau peut cacher la graisse perdue. Regardez la moyenne, pas les jours isolés. Si elle n’a pas bougé depuis quatre semaines, vous mangez à peu près autant que vous dépensez.</p><div class="next keep"><div><h2>Gardez la courbe sur votre téléphone</h2><p>Demain, l’image sera déjà dépassée. Le widget gratuit Daily Curve trace la même courbe sur l’écran d’accueil Android et ajoute chaque nouveau poids dès que vous le tapez.</p><p class="more"><a href="/fr/widget-suivi-de-poids/">Widget de suivi de poids pour Android</a></p></div>
+<h2>Comment faire un graphique de perte de poids ?</h2><p>Copiez vos poids depuis un carnet, une application ou un tableur et collez-les ci-dessus, un par ligne. Avec une date devant, par exemple 2026-12-30 84,2, le graphique garde les écarts entre les jours et les remet dans l’ordre. Ajoutez votre poids visé et enregistrez l’image.</p><h2>À quoi ressemble une courbe de perte de poids normale ?</h2><p>Elle est en dents de scie et s’aplatit avec le temps. La première semaine baisse souvent vite, car le corps perd de l’eau. Ensuite, les personnes qui perdent environ 0,5 à 1 kg par semaine gardent plus souvent leur résultat que celles qui vont plus vite. Plus tard la courbe s’incurve, car un corps plus léger dépense moins. Si vous continuez à manger la même quantité réduite, environ la moitié du changement se fait la première année. <cite><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC</a>, <a href="https://doi.org/10.1016/S0140-6736(11)60812-X">Hall et al., 2011</a></cite></p><p class="more"><a href="/fr/calculateur-perte-de-poids/">Calculateur de perte de poids</a><a href="/fr/calculateur-seche-musculation/">Calculateur de sèche en musculation</a></p><h2>Palier de poids : pourquoi ma courbe est-elle plate ?</h2><p>Une ou deux semaines plates ne disent pas grand-chose, car l’eau peut cacher la graisse perdue. Regardez la moyenne, pas les jours isolés. Si elle n’a pas bougé depuis quatre semaines, vous mangez à peu près autant que vous dépensez.</p><div class="next keep"><div><h2>Gardez la courbe sur votre téléphone</h2><p>Demain, l’image sera déjà dépassée. Le widget gratuit Daily Curve trace la même courbe sur l’écran d’accueil Android et ajoute chaque nouveau poids dès que vous le tapez.</p><p class="more"><a href="/fr/widget-suivi-de-poids/">Widget de suivi de poids pour Android</a></p></div>
 <div><picture><source srcset="/pictures/w-cut-dark.webp" media="(prefers-color-scheme: dark)"><img src="/pictures/w-cut-light.webp" alt="Widget Android : le poids du corps descend le long de la ligne prévue en sèche" width="984" height="528" loading=lazy></picture><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=fr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Dgraph-fr">Disponible sur Google Play</a></div></div><h2>Comment calculer mon poids moyen par semaine ?</h2><p>Additionnez les poids de la semaine et divisez par le nombre de jours où vous vous êtes pesé, même s’il y en a moins de sept. Par exemple, 84,2, 83,6, 84,0 et 83,8 font 335,6, et 335,6 ÷ 4 = 83,9. Le tableau ci-dessus le fait pour chaque semaine.</p><h2>Comment faire la courbe dans Excel ou Google Sheets ?</h2><p>Mettez les dates dans la colonne A et les poids dans la colonne B, à partir de la ligne 2. Écrivez =MOYENNE(B2:B8) en C8 et recopiez vers le bas pour la moyenne sur 7 jours. Sélectionnez les trois colonnes et insérez un graphique en courbes. Faites commencer l’axe vertical juste sous votre poids visé, sinon la courbe paraîtra plate.</p><script type="application/json" data-words>{"kg": "kg", "lb": "lb", "week": "{value} par semaine", "total": "{value} jusqu’ici", "span": "De {from} à {to}.", "reach": "À ce rythme, vous atteignez {goal} vers le {date}.", "few": "Entrez au moins deux poids."}</script>
 <p class="care">C’est du calcul, pas un avis médical. Si vous avez moins de 18 ans, si vous êtes enceinte ou avez eu un trouble alimentaire, parlez-en plutôt à un médecin. Fait par Neverprod Studio, qui développe Daily Curve. Sources vérifiées le <time datetime=2026-12-30>2026-12-30</time>.</p>
 </main>
 <footer class="foot">
 <div><h2>Daily Curve</h2><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=fr&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Dfooter-fr">Disponible sur Google Play</a></div>
-<ul><li><a href="/fr/widget-suivi-de-poids/">Widget de suivi de poids pour Android</a></li><li><a href="/fr/calculateur-prise-de-masse/">Calculateur de prise de masse</a></li><li><a href="/fr/calculateur-seche-musculation/">Calculateur de sèche en musculation</a></li><li><a href="/fr/courbe-perte-de-poids/">Courbe de perte de poids</a></li><li><a href="/fr/calculateur-perte-de-poids/">Calculateur de perte de poids</a></li><li><a href="/graph-on-android-home-screen/" hreflang=en>A graph on your home screen</a></li><li><a href="/about/" hreflang=en>About</a></li><li><a href="/track-and-graph-alternative/" hreflang=en>Compared with Track &amp; Graph</a></li><li><a href="/goal-pace-calculator/" hreflang=en>Goal pace calculator</a></li><li><a href="/graph-widget-themes/" hreflang=en>Graph widget themes</a></li><li><a href="/moving-average-calculator/" hreflang=en>Moving average calculator</a></li><li><a href="/weekly-weight-average-calculator/" hreflang=en>Weekly weight average calculator</a></li><li><a href="/weight-tracker-apps-with-widget/" hreflang=en>Weight apps with a widget</a></li><li><a href="https://maistomegejas.github.io/daily-curve-privacy/">Règles de confidentialité</a></li></ul>
+<ul><li><a href="/fr/widget-suivi-de-poids/">Widget de suivi de poids pour Android</a></li><li><a href="/fr/calculateur-prise-de-masse/">Calculateur de prise de masse</a></li><li><a href="/fr/calculateur-seche-musculation/">Calculateur de sèche en musculation</a></li><li><a href="/fr/courbe-perte-de-poids/">Courbe de perte de poids</a></li><li><a href="/fr/calculateur-perte-de-poids/">Calculateur de perte de poids</a></li><li><a href="/graph-on-android-home-screen/" hreflang=en>A graph on your home screen</a></li><li><a href="/about/" hreflang=en>About</a></li><li><a href="/track-and-graph-alternative/" hreflang=en>Compared with Track &amp; Graph</a></li><li><a href="/goal-pace-calculator/" hreflang=en>Goal pace calculator</a></li><li><a href="/graph-widget-themes/" hreflang=en>Graph widget themes</a></li><li><a href="/moving-average-calculator/" hreflang=en>Moving average calculator</a></li><li><a href="/printable-weight-loss-chart/" hreflang=en>Printable weight loss chart</a></li><li><a href="/weekly-weight-average-calculator/" hreflang=en>Weekly weight average calculator</a></li><li><a href="/weight-tracker-apps-with-widget/" hreflang=en>Weight apps with a widget</a></li><li><a href="https://maistomegejas.github.io/daily-curve-privacy/">Règles de confidentialité</a></li></ul>
 <ul class="langs" aria-label="Langues"><li><a href="/weight-loss-graph/" hreflang="en" lang="en">English</a></li><li><a href="/es/grafica-perdida-de-peso/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/courbe-perte-de-poids/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt-br/grafico-perda-de-peso/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ru/weight-loss-graph/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/de/abnehmkurve/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/grafico-perdita-di-peso/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/gewicht-grafiek/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/wykres-odchudzania/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/uk/weight-loss-graph/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/lt/svorio-grafikas/" hreflang="lt" lang="lt">Lietuvių</a></li><li><a href="/tr/kilo-verme-grafigi/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ar/weight-loss-graph/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/weight-loss-graph/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/id/grafik-penurunan-berat-badan/" hreflang="id" lang="id">Indonesia</a></li><li><a href="/vi/bieu-do-giam-can/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/th/weight-loss-graph/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ja/weight-loss-graph/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/weight-loss-graph/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-tw/weight-loss-graph/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul>
 <small>© 2026 Neverprod Studio. Google Play and Android are trademarks of Google LLC.</small>
 </footer>
