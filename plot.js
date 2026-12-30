@@ -3,9 +3,9 @@ import { trace } from '/curve.js?e9f9d302';
 
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-/** Lines of [x, y] points in the units of the values. */
-export function draw(canvas, lines, labels, plain) {
-  const box = canvas.getBoundingClientRect(), dense = Math.min(3, devicePixelRatio || 1), c = canvas.getContext('2d');
+/** Lines of [x, y] points in the units of the values. A canvas that is not on the page needs a size. */
+export function draw(canvas, lines, labels, plain, size) {
+  const box = size ?? canvas.getBoundingClientRect(), dense = size?.dense ?? Math.min(3, devicePixelRatio || 1), c = canvas.getContext('2d');
   canvas.width = Math.round(box.width * dense); canvas.height = Math.round(box.height * dense);
   c.scale(dense, dense); c.direction = 'ltr'; c.textAlign = 'left';
   const all = lines.flatMap(line => line.points), xs = all.map(p => p[0]), ys = all.map(p => p[1]);

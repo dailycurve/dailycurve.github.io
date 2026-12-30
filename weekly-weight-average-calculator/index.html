@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly weight average calculator: this week against last week</title>
+<meta name="description" content="Paste your daily weigh-ins and get the average weight of every week and the change from the week before, in kg or lb. Missed days are fine.">
+<link rel="canonical" href="https://dailycurve.github.io/weekly-weight-average-calculator/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#eaf0ff">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Daily Curve"><meta property="og:url" content="https://dailycurve.github.io/weekly-weight-average-calculator/">
+<meta property="og:title" content="Weekly weight average calculator: this week against last week"><meta property="og:description" content="Paste your daily weigh-ins and get the average weight of every week and the change from the week before, in kg or lb. Missed days are fine."><meta property="og:image" content="https://dailycurve.github.io/pictures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?4c171b5f"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Weekly weight average calculator: this week against last week", "headline": "Weekly weight average calculator: this week against last week", "url": "https://dailycurve.github.io/weekly-weight-average-calculator/", "description": "Paste your daily weigh-ins and get the average weight of every week and the change from the week before, in kg or lb. Missed days are fine.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Daily Curve", "url": "https://dailycurve.github.io/"}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script><script type="module" src="/calc.js?600f57a7"></script>
+</head>
+<body>
+<header class="top">
+<a class="home" href="/"><img src="/icon.svg" alt="" width="36" height="36">Daily Curve</a>
+<nav><a href="/weight-tracker-widget/">Weight</a><a href="/bulking-rate-calculator/">Bulk</a><a href="/cutting-rate-calculator/">Cut</a><a href="/graph-widget-themes/">Themes</a></nav>
+</header>
+<main class="page"><h1>Weekly weight average calculator</h1>
+<p class="lead">Paste your daily weights. You get the average of each week and how much it changed, so one heavy morning no longer matters.</p>
+<div class="calc">
+<form data-calc="weeks">
+<label>Weights, one line a day, oldest first<textarea name="values" spellcheck="false">184.6
+183.8
+
+185.2
+184.0
+183.4
+184.8
+183.2
+184.4
+182.8
+183.6
+183.0
+182.2
+183.8</textarea></label>
+<small>Leave a line empty for a day you missed. With a date in front of every weight, gaps are found for you. What you type stays on this page.</small>
+</form>
+<div><output class="answer" data-answer></output><p class="detail" data-detail></p><canvas role="img" aria-label="Daily weights and their 7-day average"></canvas>
+<table class="weeks"><thead><tr><th scope="col">Week</th><th scope="col">Average</th><th scope="col">Change</th></tr></thead><tbody data-weeks></tbody></table></div>
+</div>
+<h2>How do I calculate my average weekly weight?</h2>
+<p>Add up the weights of the week and divide by the number of days you weighed yourself. If you missed a day, divide by six and not by seven, and never count the missed day as zero. For example, 184.6 + 183.8 + 185.2 + 184.0 + 183.4 + 184.8 = 1,105.8, and 1,105.8 ÷ 6 = 184.3.</p>
+<h2>How many days do I need?</h2>
+<p>Three a week is the least this calculator accepts, and more is better. Spread them out: people tend to weigh more after a weekend than on a Friday, so three Mondays do not compare well with three Fridays. <cite><a href="https://doi.org/10.1159/000356147">Orsama et al., 2014</a></cite></p>
+<h2>How much should the average change in a week?</h2>
+<p>For losing weight, about 0.5 to 1 kg (1 to 2 lb) a week is a <a href="/weight-loss-goal-calculator/">healthy pace</a>. On a cut, aim for 0.5 to 1% of your body weight, and see the <a href="/cutting-rate-calculator/">weight loss rate calculator for a cut</a>. On a bulk, aim for 0.25 to 0.5% and see the <a href="/bulking-rate-calculator/">bulking rate calculator</a>. One week proves little, so compare four. <cite><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC</a>, <a href="https://doi.org/10.1186/1550-2783-11-20">Helms et al., 2014</a>, <a href="https://www.mdpi.com/2075-4663/7/7/154">Iraki et al., 2019</a></cite></p>
+<h2>A 7-day average or a weekly average?</h2>
+<p>A weekly average gives one number a week. A 7-day moving average gives a new one every day, always over the last seven days, and that is the thick line in the chart. Both hide the noise, and both are often called your trend weight. The moving one tells you sooner.</p>
+<h2>In Excel or Google Sheets</h2>
+<p>With daily weights in B2 to B8, write <b>=AVERAGE(B2:B8)</b>. Empty cells are left out by themselves, so a missed day does no harm.</p>
+<div class="next"><p>Daily Curve draws this average in a free <a href="/weight-tracker-widget/">weight widget</a> on your Android home screen.</p><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=en&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Dweekly-weight-average-calculator-en">Get it on Google Play</a></div>
+<p class="care">This is arithmetic, not medical advice. If you are under 18, pregnant or have had an eating disorder, talk to a doctor first. Made by Neverprod Studio, the maker of Daily Curve. Sources checked on <time datetime="2026-12-30">2026-12-30</time>. <a href="/about/">Who we are and where the numbers come from</a>.</p>
+</main>
+<footer class="foot">
+<div><h2>Daily Curve</h2><a class="get" href="https://play.google.com/store/apps/details?id=site.neverprod.dailycurve&amp;hl=en&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dsite%26utm_campaign%3Dfooter-en">Get it on Google Play</a></div>
+<ul><li><a href="/weight-tracker-widget/">Weight tracker widget for Android</a></li><li><a href="/bulking-rate-calculator/">Bulking rate calculator</a></li><li><a href="/cutting-rate-calculator/">Weight loss rate calculator for a cut</a></li><li><a href="/weight-loss-graph/">Weight loss graph maker</a></li><li><a href="/weight-loss-goal-calculator/">Weight loss goal calculator</a></li><li><a href="/graph-on-android-home-screen/">A graph on your home screen</a></li><li><a href="/about/">About</a></li><li><a href="/track-and-graph-alternative/">Compared with Track &amp; Graph</a></li><li><a href="/goal-pace-calculator/">Goal pace calculator</a></li><li><a href="/graph-widget-themes/">Graph widget themes</a></li><li><a href="/moving-average-calculator/">Moving average calculator</a></li><li><a href="/weekly-weight-average-calculator/">Weekly weight average calculator</a></li><li><a href="/weight-tracker-apps-with-widget/">Weight apps with a widget</a></li><li><a href="https://maistomegejas.github.io/daily-curve-privacy/">Privacy policy</a></li></ul>
+<ul class="langs" aria-label="Languages"><li><a href="/" hreflang="en" lang="en">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li><li><a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/id/" hreflang="id" lang="id">Indonesia</a></li><li><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="/th/" hreflang="th" lang="th">ไทย</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li></ul>
+<small>© 2026 Neverprod Studio. Google Play and Android are trademarks of Google LLC.</small>
+</footer>
+</body>
+</html>

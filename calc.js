@@ -1,5 +1,6 @@
 // The two calculators. Everything is computed in the page.
-import { draw as plot } from '/plot.js?b5712f45';
+import { draw as plot } from '/plot.js?c747a177';
+import { averages as sevenDays, mean, readDays, weekly } from '/weigh.js?c6ca83fa';
 
 const DAY = 86400000;
 const form = document.querySelector('[data-calc]'), answer = document.querySelector('[data-answer]');
@@ -30,6 +31,16 @@ const kinds = {
     form.elements.result.value = averages.map(([, v]) => Math.round(v * 1e4) / 1e4).join('\n');
     draw([{ points: values.map((v, i) => [i, v]), color: '--line', width: 2, alpha: .38 }, { points: averages, color: '--average', width: 4, end: true }],
       [[0, '1'], [values.length - 1, String(values.length)]]);
+  },
+  weeks() {
+    const { days } = readDays(form.elements.values.value), table = document.querySelector('[data-weeks]'), round = v => (Math.round(v * 100) / 100), signed = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${plain.format(Math.abs(round(v)))}`;
+    weekly(table, days, v => plain.format(round(v)), signed);
+    const weeks = []; for (let i = 0; i < days.length; i += 7) { const known = days.slice(i, i + 7).filter(v => v !== null); if (known.length >= 3) weeks.push(mean(known)); }
+    if (!weeks.length) { answer.textContent = 'Enter at least three days of one week.'; detail.textContent = ''; return draw([], []); }
+    const last = weeks.at(-1), before = weeks.at(-2);
+    answer.textContent = `${plain.format(round(last))} on average`;
+    detail.textContent = before === undefined ? 'Add a second week to see the change.' : `The week before it was ${plain.format(round(before))}. That is ${signed(last - before)}, or ${signed((last - before) / before * 100)}%.`;
+    draw([{ points: days.map((v, i) => [i, v]).filter(p => p[1] !== null), color: '--line', width: 2, alpha: .38 }, { points: sevenDays(days), color: '--average', width: 4, end: true }], [[0, '1'], [days.length - 1, String(days.length)]]);
   },
   pace() {
     const [start, goal, now] = ['start', 'goal', 'now'].map(name => parse(form.elements[name].value));
