@@ -46,7 +46,7 @@ button, input { font: inherit; color: inherit; }
 .copy p { max-width: 32rem; margin: 1.25rem 0 1.75rem; font-size: 1.12rem; color: var(--muted); }
 .act { display: flex; align-items: center; gap: 24px; }
 .scan { display: flex; align-items: center; gap: 12px; max-width: 17rem; font-size: 15px; line-height: 1.35; color: var(--muted); }
-.scan svg { flex: none; width: 132px; height: 132px; color: var(--text); }
+.scan svg { flex: none; width: 96px; height: 96px; color: var(--text); }
 .curve { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dot { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border: 0; border-radius: 50%; background: none; touch-action: none; cursor: grab; z-index: 2; }
 .dot:active { cursor: grabbing; }
@@ -67,16 +67,34 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 
 .looks { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 6vw, 96px); align-items: end; }
 .looks p { max-width: 30rem; color: var(--muted); }
-/* The wall: cells of a home screen, three rows that slide together. */
-.wall { --cell: clamp(112px, 10.6vw, 156px); --gap: calc(var(--cell) * .1); display: grid; gap: var(--gap); margin-top: clamp(28px, 4vw, 52px); padding: 8px var(--side); overflow-x: auto; scrollbar-width: none; }
-.wall::-webkit-scrollbar { display: none; }
-.wall div { display: flex; gap: var(--gap); }
-.wall button { flex: none; width: var(--cell); height: var(--cell); padding: 0; border: 0; border-radius: calc(var(--cell) * .165); background: none; cursor: pointer; transition: transform .18s ease-out; }
-.wall .wide { width: calc(var(--cell) * 328 / 176); }
-.wall img { width: 100%; height: 100%; border-radius: inherit; }
-.wall button:hover { transform: translateY(-4px); }
-.wall [aria-pressed=true] { outline: 3px solid var(--text); outline-offset: 3px; }
-.wall.pulled { cursor: grabbing; } .wall.pulled button { pointer-events: none; }
+/* The collage. board.json says where each widget rests, in percent of the board: a on a wide page, b on a tablet, c on a phone. */
+.board { cursor: grab; --gap: 10px; --round: clamp(18px, 1.7vw, 26px); position: relative; aspect-ratio: 1340 / 800; width: min(100% - var(--near) * 2, 1560px); --near: clamp(10px, 2.6vw, 48px); margin: clamp(28px, 4vw, 52px) auto 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.board button { position: absolute; left: calc(var(--ax) + var(--gap) / 2); top: calc(var(--ay) + var(--gap) / 2); width: calc(var(--aw) - var(--gap)); height: calc(var(--ah) - var(--gap)); padding: 0; border: 0; border-radius: var(--round); background: none; cursor: inherit; }
+.board img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--round); -webkit-user-drag: none; }
+.board picture { display: contents; }
+.board button:not(.bare)::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px color-mix(in oklab, transparent, var(--muted) 22%); transition: box-shadow .2s; pointer-events: none; }
+.board [aria-pressed=true]::before { box-shadow: 0 0 0 3px var(--text); }
+/* The corner that can be pulled. */
+.board button::after { content: ''; position: absolute; z-index: 2; width: calc(var(--round) + 8px); height: calc(var(--round) + 8px); right: -6px; bottom: -6px; border: solid var(--text); border-width: 0 3px 3px 0; border-radius: 0 0 calc(var(--round) + 6px); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.board [data-at=sw]::after { left: -6px; right: auto; transform: scaleX(-1); }
+.board [data-at=ne]::after { top: -6px; bottom: auto; transform: scaleY(-1); }
+.board [data-at=nw]::after { top: -6px; bottom: auto; left: -6px; right: auto; transform: scale(-1); }
+.board:not([data-pull]) button:is(:hover, [data-at])::after, .board [data-held]::after { opacity: 1; }
+.board [data-held] { z-index: 2; }
+.board[data-pull] [data-held] { z-index: 3; }
+.board[data-pull=move] { cursor: grabbing; }
+.board[data-pull] [data-held]:not(.bare) img { box-shadow: 0 18px 44px -12px #0007; }
+.board[data-pull] button:not([data-held]) { pointer-events: none; }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .board { aspect-ratio: 760 / 900; }
+  .board button { left: calc(var(--bx) + var(--gap) / 2); top: calc(var(--by) + var(--gap) / 2); width: calc(var(--bw) - var(--gap)); height: calc(var(--bh) - var(--gap)); }
+  .board button:not(.b) { display: none; }
+}
+@media (max-width: 699px) {
+  .board { --gap: 8px; aspect-ratio: 366 / 860; }
+  .board button { left: calc(var(--cx) + var(--gap) / 2); top: calc(var(--cy) + var(--gap) / 2); width: calc(var(--cw) - var(--gap)); height: calc(var(--ch) - var(--gap)); }
+  .board button:not(.c) { display: none; }
+}
 .pick { margin: 20px var(--side) 0; color: var(--muted); }
 .pick b { display: inline-block; margin-inline-end: 10px; color: var(--text); }
 
@@ -88,7 +106,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 .walk p { margin-top: .6rem; color: var(--muted); }
 
 .any, .asked { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 96px); }
-.any p { max-width: 34rem; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.5; }
+.any p { font-size: clamp(1.5rem, 2.9vw, 2.5rem); font-weight: 700; line-height: 1.28; letter-spacing: -.025em; color: var(--muted); text-wrap: pretty; }
+.any b { color: var(--text); }
 .any .more { margin-top: 1.2rem; font-size: 1rem; }
 
 .plain { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 8vw, 140px); }
@@ -258,4 +277,4 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 .page .own ul { margin-top: 0; }
 .page .own li { margin: 0; }
 @media (max-width: 859px) { .own { grid-template-columns: minmax(0, 1fr); } .own ul { margin-top: 1.4rem; } .own li button { padding-block: 13px; } .bench { padding-inline: 7px; } }
-@media (prefers-reduced-motion: reduce) { .piece, .by, .wall button { transition: none; } .piece button.hint { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .piece, .by { transition: none; } .piece button.hint { animation: none; } }

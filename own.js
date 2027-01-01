@@ -5,6 +5,7 @@ for (const bench of document.querySelectorAll('[data-own]')) {
   const tour = [[4, 2], [2, 2], [3, 3], [4, 1], [2, 1], [4, 4], [1, 1], [3, 2]];
   const label = corner.getAttribute('aria-label'), [left, right] = bench.querySelectorAll('.by');
   let look = 'photo', size = [4, 2], stop = 0;
+  const photos = ['photo', 'photo2', 'photo3'];
   const show = () => {
     const name = `/pictures/o-${look}-${size.join('x')}.webp`, next = new Image();
     piece.style.setProperty('--c', size[0]); piece.style.setProperty('--r', size[1]);
@@ -17,7 +18,8 @@ for (const bench of document.querySelectorAll('[data-own]')) {
   const take = (columns, rows) => { if (columns !== size[0] || rows !== size[1]) { size = [columns, rows]; show(); } };
   for (const way of ways) way.addEventListener('click', () => {
     for (const other of ways) other.setAttribute('aria-pressed', other === way);
-    if (way.dataset.way === 'size') { stop = (stop + 1) % tour.length; take(...tour[stop]); } else { look = way.dataset.way; show(); }
+    if (way.dataset.way === 'size') { stop = (stop + 1) % tour.length; take(...tour[stop]); } 
+    else { look = way.dataset.way === 'photo' && photos.includes(look) ? photos[(photos.indexOf(look) + 1) % 3] : way.dataset.way; show(); }
   });
   corner.addEventListener('pointerdown', down => {
     down.preventDefault(); corner.focus({ preventScroll: true }); corner.setPointerCapture(down.pointerId);
