@@ -1,5 +1,5 @@
 // How long to a goal weight. Everything is computed in the page.
-import { draw } from '/plot.js?c747a177';
+import { draw } from '/plot.js?acfab9f6';
 import { POUND, parse, pounds, say } from '/weigh.js?c6ca83fa';
 
 const DAY = 86400000, words = JSON.parse(document.querySelector('[data-words]').textContent);

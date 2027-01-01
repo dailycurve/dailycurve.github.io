@@ -1,15 +1,15 @@
 // How the collage is cut. A board is cut into boxes, and the boxes again, until every widget has its place, so there is never a hole.
 // Five boxes may also lock around each other like the blades of a pinwheel. That way no straight line runs through the board and it
 // does not look like columns. Many ways are tried and the best one wins: each place has to fit one of the shapes the app has drawn.
-export const RATIOS = [1, 1.22, 1.5, 1.84, 2.25, 2.75];
-const LOGS = RATIOS.map(Math.log);
+export const RATIOS = [1, 1.22, 1.5, 1.84, 2.25, 2.75], TALL = [.8, .63, .5];
+const WIDE = RATIOS.map(Math.log), LOGS = [...RATIOS, ...TALL].map(Math.log);
 
-/** How far a place is from the nearest drawn shape. Taller than wide is the worst of all. */
-function strange(w, h) {
+/** How far a place is from the nearest drawn shape. Nobody gets a tall place by itself, only a visitor makes one. */
+function strange(w, h, mine = false) {
   const r = Math.log(w / h);
   let off = Infinity;
-  for (const l of LOGS) off = Math.min(off, Math.abs(r - l));
-  return off + (r < 0 ? -r * 3 : 0) + (r > LOGS.at(-1) ? r - LOGS.at(-1) : 0);
+  for (const l of mine ? LOGS : WIDE) off = Math.min(off, Math.abs(r - l));
+  return off + (r < 0 && !mine ? -r * 3 : 0) + (r > WIDE.at(-1) ? r - WIDE.at(-1) : 0);
 }
 
 /** Four blades and the middle, turning one way or the other. */
@@ -125,6 +125,8 @@ export function settle(hold, W, H, least) {
  */
 export function arrange(items, W, H, { hold = null, gap = 10, least = 90, tries = 120, keep = 3, rounds = 12, strict = 1, random = Math.random } = {}) {
   const typical = (W * H - (hold ? hold.w * hold.h : 0)) / items.reduce((s, i) => s + i.weight, 0), found = [];
+  // Who pulls a widget tall gets it tall. Nobody gets one by surprise.
+  const tall = !!hold && hold.w - gap < (hold.h - gap) * .92;
   for (let t = 0; t < tries; t++) {
     // The edges of the held widget are cuts like the others, they only move less willingly.
     const held = hold && [hold.x / W, hold.y / H, (hold.x + hold.w) / W, (hold.y + hold.h) / H], now = () => held.map((v, i) => v * (i % 2 ? H : W));
@@ -140,10 +142,10 @@ export function arrange(items, W, H, { hold = null, gap = 10, least = 90, tries 
     const rate = () => {
       let sum = cost(places(), least, gap, typical, strict);
       if (hold) {
-        const [x, y, r, b] = now(), off = strange(r - x - gap, b - y - gap) / .05;
+        const [x, y, r, b] = now(), off = strange(r - x - gap, b - y - gap, tall) / .05;
         if (r - x < 40 || b - y < 40) return Infinity;
         if (b - y - gap < least) sum += 60 + (least - b + y + gap) * 2;
-        sum += off * off + ((x - hold.x) ** 2 + (r - hold.x - hold.w) ** 2 + (y - hold.y) ** 2 + (b - hold.y - hold.h) ** 2) / 900;
+        sum += off * off + ((x - hold.x) ** 2 + (r - hold.x - hold.w) ** 2 + (y - hold.y) ** 2 + (b - hold.y - hold.h) ** 2) / 200;
       }
       return sum;
     };
@@ -154,7 +156,8 @@ export function arrange(items, W, H, { hold = null, gap = 10, least = 90, tries 
   const done = one => {
     const places = one.places(), slot = hold && one.hold();
     // How good the worst place is: 0 is perfect, above 1 a widget would look wrong.
-    const poor = Math.max(...[...places, ...(slot ? [slot] : [])].map(({ w, h }) => Math.max(strange(w - gap, h - gap) / .16, (least - h + gap) / (least * .25))));
+    const bad = ({ w, h }, mine) => Math.max(strange(w - gap, h - gap, mine) / .16, (least - h + gap) / (least * .25));
+    const poor = Math.max(...places.map(place => bad(place)), slot ? bad(slot, tall) : 0);
     return { cost: one.cost, poor, places, hold: slot };
   };
   // A quick polish for many, a good one for the few that are worth it.
@@ -163,6 +166,26 @@ export function arrange(items, W, H, { hold = null, gap = 10, least = 90, tries 
   some.sort((a, b) => a.cost - b.cost);
   const best = some.slice(0, keep).map(one => { one.cost = polish(one.trees, one.held, one.rate, rounds); return done(one); });
   return best.sort((a, b) => Math.max(1, a.poor) * 1000 + a.cost - Math.max(1, b.poor) * 1000 - b.cost)[0];
+}
+
+/**
+ * Everybody finds a new place around the widget in somebody's hand. Sizes are drawn anew each time, which is the fun of it.
+ * who are the others: id, x, y, w, h. Returns null when no way is good enough.
+ */
+export function room({ who, W, H, slot, gap, least }) {
+  const typical = W * H / (who.length + 1), some = near => 1 + (Math.random() - .5) * near;
+  const ask = (spread, strict, near = 0) => arrange(who.map(({ id, x, y, w, h }) => (
+    { id, x: x + w / 2, y: y + h / 2, weight: Math.exp(Math.log(w * h / typical) * .45 + (Math.random() - .5) * spread), calm: .006 })),
+  W, H, { hold: near ? settle({ ...slot, w: slot.w * some(near), h: slot.h * some(near) }, W, H, least) : slot, gap, least, strict, tries: 45, keep: 2, rounds: 10 });
+  // Sizes far apart are the most fun. Where they leave a widget too narrow or too thin, calmer ones and longer lines are allowed.
+  // Few tries, and some more only when they are needed: as good as many at once, in half the time.
+  let found = null;
+  search: for (const how of [[1.5, .4], [1, .1], [.6, .02, .12], [.4, 0, .25], [.3, 0, .35]]) for (let i = 0; i < 3; i++) {
+    if (found?.poor <= 1) break search;
+    const one = ask(...how);
+    if (one && (!found || one.poor < found.poor)) found = one;
+  }
+  return !found || found.poor > 1.6 ? null : { hold: found.hold, places: found.places.map(({ item, x, y, w, h }) => ({ id: item.id, x, y, w, h })) };
 }
 
 /** Which drawing fits a place: the nearest shape, in small or in large letters. */

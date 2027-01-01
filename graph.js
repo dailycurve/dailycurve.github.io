@@ -1,5 +1,5 @@
 // The weight graph. Everything is computed in the page.
-import { draw } from '/plot.js?c747a177';
+import { draw } from '/plot.js?acfab9f6';
 import { POUND, averages, example, parse, pounds, readDays, say, weekly } from '/weigh.js?c6ca83fa';
 
 const DAY = 86400000, words = JSON.parse(document.querySelector('[data-words]').textContent);

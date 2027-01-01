@@ -1,5 +1,5 @@
 // The two calculators. Everything is computed in the page.
-import { draw as plot } from '/plot.js?c747a177';
+import { draw as plot } from '/plot.js?acfab9f6';
 import { averages as sevenDays, mean, readDays, weekly } from '/weigh.js?c6ca83fa';
 
 const DAY = 86400000;

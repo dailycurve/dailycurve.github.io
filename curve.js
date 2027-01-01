@@ -62,16 +62,15 @@ export class LiveCurve {
     this.width = box.width; this.height = box.height;
     this.canvas.width = Math.round(box.width * dense); this.canvas.height = Math.round(box.height * dense);
     this.dense = dense;
-    const narrow = box.width < 1100, copy = document.querySelector('[data-copy]').getBoundingClientRect(), last = document.querySelector('[data-act]').getBoundingClientRect();
-    this.plot = { left: 0, right: this.width - (narrow ? 58 : Math.max(96, this.width * .09)), top: narrow ? 30 : 64, bottom: this.height - 44 };
-    // On a wide page the line starts under the words and climbs beside them.
-    this.words = narrow ? null : { right: copy.right - box.left + 24, bottom: last.bottom - box.top + 28 };
+    // The name and the value stand at the upper left, in line with the words of the page when the chart fills a phone.
+    const words = document.querySelector('h1').getBoundingClientRect();
+    this.inset = box.left < 8 ? Math.min(words.left, innerWidth - words.right) : 0; this.big = box.width > 560 ? 52 : 34;
+    this.plot = { left: 0, right: this.width - 58, top: this.big + 44, bottom: this.height - 44 };
     this.lay();
   }
   x(at) { const v = this.view, p = this.plot; return p.left + (at - v.from) / (v.to - v.from) * (p.right - p.left); }
   y(value) { const v = this.view, p = this.plot; return p.bottom - (value - v.low) / (v.high - v.low) * (p.bottom - p.top); }
   lay(quiet) {
-    if (this.words) this.clear();
     this.points = this.entries.map(e => [this.x(e.at), this.y(e.value)]);
     this.curve = trace(this.points);
     if (quiet) return;
@@ -80,23 +79,15 @@ export class LiveCurve {
     if (!this.glide) this.tag = this.room();
     this.paint();
   }
-  /** Where the name and the value fit without touching the curve: beside the dot, else the next free place. */
+  /** Where the name and the value stand: at the upper left, as on a widget. When the curve is up there, in the next free place. */
   room() {
-    const { c, plot, points } = this, big = this.words ? 44 : 34, right = points.at(-1)[0] - (this.words ? 40 : 30);
-    c.font = `700 ${big}px ${css('--face')}`;
-    const width = Math.max(c.measureText(this.number().format(this.entries.at(-1).value)).width, 90);
-    for (const top of [plot.top + 8, plot.top - big - 26]) if (top > 24) for (let end = right; end - width > (this.words ? this.words.right + 20 : 20); end -= 12)
-      if (this.curve.every(([x, y]) => x < end - width - 14 || x > end + 14 || y > top + big + 26)) return { x: end, y: top, on: 1, width };
-    return { x: right, y: plot.top + 8, on: 0, width };
+    const { c, plot, big, inset } = this, size = text => c.measureText(text).width;
+    c.font = `700 ${big}px ${css('--face')}`; const number = size(this.number().format(this.entries.at(-1).value));
+    c.font = `18px ${css('--face')}`; const width = Math.max(number, size(this.name ?? ''), 60);
+    for (let x = inset; x + width < plot.right; x += 12) if (this.curve.every(([cx, cy]) => cx < x - 14 || cx > x + width + 14 || cy > big + 44)) return { x, y: 22, on: 1, width };
+    return { x: inset, y: 22, on: 1, width };
   }
   number() { return new Intl.NumberFormat(this.locale, { maximumFractionDigits: 2 }); }
-  /** Lowers the top of the chart until the line does not run into the words. */
-  clear() {
-    const v = this.view, span = v.high - v.low, at = v.from + (this.words.right - this.plot.left) / (this.plot.right - this.plot.left) * (v.to - v.from);
-    const values = this.entries.filter(e => e.at <= at).map(e => e.value);
-    const share = Math.max(.05, (Math.max(...values) - v.low) / span);
-    this.plot.top = Math.max(64, Math.min(this.plot.bottom - 160, this.plot.bottom - (this.plot.bottom - this.words.bottom) / share));
-  }
   /** A new entry: the page of time makes room and the dot moves on. */
   add(value) {
     const last = this.entries.at(-1);
@@ -145,7 +136,7 @@ export class LiveCurve {
     const { c, ink, plot, width, height, curve, view } = this;
     c.setTransform(this.dense, 0, 0, this.dense, 0, 0);
     c.clearRect(0, 0, width, height);
-    const size = width < 1100 ? 12 : 13;
+    const size = width < 560 ? 12 : 13;
     c.font = `${size}px ${css('--face')}`;
     c.textBaseline = 'middle';
     // Values: only the lines a person would draw.
@@ -155,11 +146,11 @@ export class LiveCurve {
       const y = Math.round(this.y(v)) + .5;
       if (y < plot.top - 6) continue;
       c.strokeStyle = ink.muted; c.globalAlpha = .16; c.beginPath();
-      c.moveTo(this.words && y < this.words.bottom ? this.words.right : plot.left, y); c.lineTo(plot.right, y); c.stroke();
+      c.moveTo(plot.left, y); c.lineTo(plot.right, y); c.stroke();
       c.globalAlpha = 1; c.fillStyle = ink.muted; c.textAlign = 'left'; c.fillText(number.format(Math.round(v * 100) / 100 + 0), plot.right + 14, y);
     }
     const date = new Intl.DateTimeFormat(this.locale, { month: 'short', day: 'numeric', timeZone: 'UTC' }), days = (view.to - view.from) / DAY;
-    const every = Math.max(1, Math.ceil(days / Math.max(2, Math.floor(width / (width < 1100 ? 110 : 150)))));
+    const every = Math.max(1, Math.ceil(days / Math.max(2, Math.floor(width / (width < 560 ? 110 : 130)))));
     c.textAlign = 'center';
     for (let i = 1; i < days; i++) if (i % every === 0) {
       const x = this.x(view.from + i * DAY), label = date.format(view.from + i * DAY), half = c.measureText(label).width / 2;
@@ -172,12 +163,11 @@ export class LiveCurve {
     c.fillStyle = shade; c.fill(under);
     const stroke = c.createLinearGradient(curve[0][0], 0, curve.at(-1)[0], 0);
     stroke.addColorStop(0, ink.start); stroke.addColorStop(.72, ink.line); stroke.addColorStop(1, ink.dot);
-    c.strokeStyle = stroke; c.lineWidth = width < 1100 ? 3 : 4; c.lineCap = c.lineJoin = 'round'; c.stroke(path);
+    c.strokeStyle = stroke; c.lineWidth = width < 560 ? 3 : 4; c.lineCap = c.lineJoin = 'round'; c.stroke(path);
     if (this.tag.on > .01) {
-      const big = this.words ? 44 : 34, last = this.entries.at(-1).value, places = this.glide ? Math.pow(10, Math.max(0, -Math.floor(Math.log10(Math.abs(last) || 1)) + 1)) : 100;
-      c.globalAlpha = this.tag.on; c.textAlign = 'right'; c.textBaseline = 'alphabetic';
-      c.fillStyle = ink.field; c.fillRect(this.tag.x - this.tag.width - 8, this.tag.y - 20, this.tag.width + 16, big + 28);
-      c.fillStyle = ink.muted; c.font = `${this.words ? 18 : 16}px ${css('--face')}`; c.fillText(this.name ?? '', this.tag.x, this.tag.y);
+      const big = this.big, last = this.entries.at(-1).value, places = this.glide ? Math.pow(10, Math.max(0, -Math.floor(Math.log10(Math.abs(last) || 1)) + 1)) : 100;
+      c.globalAlpha = this.tag.on; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      c.fillStyle = ink.muted; c.font = `${big > 40 ? 18 : 16}px ${css('--face')}`; c.fillText(this.name ?? '', this.tag.x, this.tag.y);
       c.fillStyle = ink.text; c.font = `700 ${big}px ${css('--face')}`; c.fillText(this.number().format(Math.round(last * places) / places), this.tag.x, this.tag.y + big);
       c.globalAlpha = 1;
     }

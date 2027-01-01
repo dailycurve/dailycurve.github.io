@@ -1,5 +1,5 @@
 // The chart below every calculator.
-import { trace } from '/curve.js?e9f9d302';
+import { trace } from '/curve.js?97f1594d';
 
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
