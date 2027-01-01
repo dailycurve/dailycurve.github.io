@@ -104,11 +104,11 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 .pick { margin: 20px var(--side) 0; color: var(--muted); }
 .pick b { display: inline-block; margin-inline-end: 10px; color: var(--text); }
 
-.walk { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 5vw, 88px); }
-.walk > svg { position: absolute; left: 0; top: clamp(150px, 24vw, 330px); width: 100%; height: 320px; overflow: visible; }
+.walk { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 64px); }
+.walk > svg { position: absolute; left: 0; top: min(11vw, 220px); width: 100%; height: min(22vw, 320px); overflow: visible; }
 .walk div { position: relative; }
 .walk img { width: min(100%, 300px); border-radius: clamp(20px, 2.4vw, 34px); box-shadow: 0 0 0 1px color-mix(in oklab, transparent, var(--muted) 30%); }
-.walk h3 { margin-top: 28px; font-size: 1.5rem; letter-spacing: -.025em; }
+.walk h2 { margin-top: 24px; font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -.025em; }
 .walk p { margin-top: .6rem; color: var(--muted); }
 
 .any, .asked { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 96px); }
