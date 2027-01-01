@@ -1,24 +1,23 @@
-// The widget on its little home screen: drag the corner and it takes the next size, as on a phone.
+// The widget on a home screen: drag the corner and it takes the next size, as on a phone. Its neighbours make room.
 for (const bench of document.querySelectorAll('[data-own]')) {
   const piece = bench.querySelector('[data-piece]'), picture = piece.querySelector('img'), corner = bench.querySelector('[data-corner]'), frame = bench.querySelector('[data-frame]');
   const ways = [...bench.querySelectorAll('[data-way]')], still = matchMedia('(prefers-reduced-motion: reduce)');
   const tour = [[4, 2], [2, 2], [3, 3], [4, 1], [2, 1], [4, 4], [1, 1], [3, 2]];
-  const label = corner.getAttribute('aria-label');
+  const label = corner.getAttribute('aria-label'), [left, right] = bench.querySelectorAll('.by');
   let look = 'photo', size = [4, 2], stop = 0;
   const show = () => {
     const name = `/pictures/o-${look}-${size.join('x')}.webp`, next = new Image();
     piece.style.setProperty('--c', size[0]); piece.style.setProperty('--r', size[1]);
     next.onload = () => { if (name.endsWith(`-${look}-${size.join('x')}.webp`)) picture.src = name; };
     next.src = name;
+    left.classList.toggle('gone', size[1] > 2); right.classList.toggle('gone', size[1] > 2 && size[0] > 2);
     corner.setAttribute('aria-label', `${label}: ${size.join(' × ')}`);
   };
   const fit = (value, low, high) => Math.max(low, Math.min(high, value));
   const take = (columns, rows) => { if (columns !== size[0] || rows !== size[1]) { size = [columns, rows]; show(); } };
   for (const way of ways) way.addEventListener('click', () => {
-    if (way.dataset.way === 'size') { stop = (stop + 1) % tour.length; take(...tour[stop]); return; }
-    look = way.dataset.way;
-    for (const other of ways) if (other.dataset.way !== 'size') other.setAttribute('aria-pressed', other === way);
-    show();
+    for (const other of ways) other.setAttribute('aria-pressed', other === way);
+    if (way.dataset.way === 'size') { stop = (stop + 1) % tour.length; take(...tour[stop]); } else { look = way.dataset.way; show(); }
   });
   corner.addEventListener('pointerdown', down => {
     down.preventDefault(); corner.focus({ preventScroll: true }); corner.setPointerCapture(down.pointerId);

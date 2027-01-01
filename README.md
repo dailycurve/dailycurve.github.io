@@ -2,7 +2,7 @@
 
 [Daily Curve](https://dailycurve.github.io/) is a free Android app that draws a graph of any number you type in, such as your weight, in a widget on the home screen. It has no ads, no account and no internet permission. Get it on [Google Play](https://play.google.com/store/apps/details?id=site.neverprod.dailycurve).
 
-<img src="pictures/home.webp" width="200" alt="Android home screen with a savings graph widget"> <img src="pictures/photo.webp" width="380" alt="Graph widget with a cat photo behind the curve"> <img src="pictures/detail.webp" width="200" alt="A tracker with its graph and goal line">
+<img src="pictures/home.webp" width="200" alt="Android home screen with a savings graph widget"> <img src="pictures/p-aurora-dark.webp" width="380" alt="Graph widget in the Aurora palette"> <img src="pictures/detail.webp" width="200" alt="A tracker with its graph and goal line">
 
 - **Type a number, see a graph.** Weight, savings, pages, push-ups, blood pressure, anything that is one number at a time.
 - **The graph is the widget.** A line graph on the home screen, from the size of about one icon to the whole screen.

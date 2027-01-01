@@ -29,18 +29,24 @@ form.addEventListener('submit', e => {
   state.textContent = `${form.elements.name.value}: ${number.format(entry)}`;
 });
 
-// Palettes: the widgets change, and the page wears the same colors.
+// Palettes: tap a widget on the wall and the page wears its colors.
 const dark = matchMedia('(prefers-color-scheme: dark)');
 function wear(button) {
   const [d, l] = [button.dataset.dark, button.dataset.light].map(v => v.split(' ')), c = dark.matches ? d : l;
   ['field', 'start', 'line', 'dot', 'average', 'light', 'text', 'muted'].forEach((name, i) => root.style.setProperty('--' + name, '#' + c[i]));
-  for (const picture of $$('[data-widget]')) {
-    picture.querySelector('source').srcset = `/pictures/${picture.dataset.widget}-${button.value}-dark.webp`;
-    picture.querySelector('img').src = `/pictures/${picture.dataset.widget}-${button.value}-light.webp`;
-  }
   for (const b of $$('[data-dark]')) b.setAttribute('aria-pressed', b === button);
   $('meta[name=theme-color]').content = '#' + c[0];
+  $('[data-name]').textContent = button.querySelector('img').alt;
   live.colors();
 }
 for (const button of $$('[data-dark]')) button.addEventListener('click', () => wear(button));
 dark.addEventListener('change', () => { const on = $('[data-dark][aria-pressed=true]'); on.value === 'daily' ? (root.removeAttribute('style'), live.colors()) : wear(on); });
+// The wall slides under a finger by itself. A mouse pulls it.
+const wall = $('[data-wall]');
+wall.addEventListener('pointerdown', down => {
+  if (down.pointerType !== 'mouse' || down.button) return;
+  const from = wall.scrollLeft;
+  const move = e => { const by = e.clientX - down.clientX; if (Math.abs(by) > 5) wall.classList.add('pulled'); if (wall.classList.contains('pulled')) wall.scrollLeft = from - by; };
+  const up = () => { removeEventListener('pointermove', move); setTimeout(() => wall.classList.remove('pulled')); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up, { once: true });
+});
