@@ -37,6 +37,9 @@ button, input { font: inherit; color: inherit; }
 
 .get { display: inline-block; padding: 15px 26px 16px; border-radius: 16px; background: var(--text); color: var(--field); font-weight: 700; text-decoration: none; }
 .get:hover { background: var(--dot); }
+/* Google's badge. It stays as Google made it, so nothing of the page touches its colors or corners. */
+.play { display: inline-block; vertical-align: top; }
+.play img { width: auto; height: 62px; }
 
 .hero { position: relative; display: flex; flex-direction: column; }
 .copy { position: relative; z-index: 1; width: min(100% - 2 * var(--side), max(50vw, 34rem), 37rem); margin-inline-start: var(--side); padding-top: clamp(8px, 3vh, 40px); }
@@ -45,7 +48,7 @@ button, input { font: inherit; color: inherit; }
 [dir=rtl] .copy { margin-inline: auto var(--side); }
 .copy p { max-width: 32rem; margin: 1.25rem 0 1.75rem; font-size: 1.12rem; color: var(--muted); }
 .act { display: flex; align-items: center; gap: 24px; }
-.act .get { flex: none; }
+.act > a { flex: none; }
 .hero .act { gap: clamp(28px, 3.4vw, 60px); }
 .scan { display: flex; align-items: center; gap: 12px; max-width: 17rem; font-size: 15px; line-height: 1.35; color: var(--muted); }
 .scan svg { flex: none; width: 144px; height: 144px; color: var(--text); }
@@ -130,7 +133,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 .foot > div:first-child { flex: 1 1 17rem; }
 .foot ul:not(.langs) { display: block; flex: 3 1 34rem; columns: 3 12rem; column-gap: 40px; }
 .foot ul:not(.langs) li { padding-bottom: 8px; break-inside: avoid; }
-.foot a:not(.get) { text-decoration-color: color-mix(in oklab, var(--band), var(--text) 35%); }
+.foot a:not(.play) { text-decoration-color: color-mix(in oklab, var(--band), var(--text) 35%); }
 .foot h2 { margin-bottom: 20px; }
 .page ~ .foot h2 { font-size: 1.5rem; letter-spacing: -.02em; }
 .foot .scan { margin-top: 28px; }
@@ -217,7 +220,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 17ch; }
 .keep { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; max-width: none; margin-top: 5rem; }
 .keep h2 { margin: 0 0 1rem; }
 .keep p, .keep li { max-width: 34rem; font-size: 1.05rem; }
-.keep .get { margin: 1.4rem 0 1rem; }
+.keep .play { margin: 1.4rem 0 1rem; }
 .keep small { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); }
 .calc .pair.phase { grid-template-columns: minmax(0, 1fr) 5.2rem; }
 .calc .pair.phase > :only-child { grid-column: 1 / -1; }
