@@ -18,6 +18,7 @@ About the app:
 - [Goal tracker widget for Android](https://dailycurve.github.io/goal-tracker-widget/)
 - [Weight tracker widget for Android](https://dailycurve.github.io/weight-tracker-widget/)
 - [Graph widget for Android: your own numbers on the home screen](https://dailycurve.github.io/graph-on-android-home-screen/)
+- [Graph widget themes for Android](https://dailycurve.github.io/graph-widget-themes/)
 
 The website also has free tools that work without the app:
 
@@ -29,5 +30,13 @@ The website also has free tools that work without the app:
 - [Moving average calculator](https://dailycurve.github.io/moving-average-calculator/)
 - [How much a day until the goal?](https://dailycurve.github.io/goal-pace-calculator/)
 - [Printable weight loss chart](https://dailycurve.github.io/printable-weight-loss-chart/)
+
+Compared with other apps:
+
+- [Android weight tracker apps with a home screen widget](https://dailycurve.github.io/weight-tracker-apps-with-widget/)
+- [Is there a Happy Scale app for Android?](https://dailycurve.github.io/happy-scale-for-android/)
+- [Looking for a Track & Graph alternative?](https://dailycurve.github.io/track-and-graph-alternative/)
+
+In other languages: [Español](https://dailycurve.github.io/es/) · [Français](https://dailycurve.github.io/fr/) · [Português (Brasil)](https://dailycurve.github.io/pt-br/) · [Русский](https://dailycurve.github.io/ru/) · [Deutsch](https://dailycurve.github.io/de/) · [Italiano](https://dailycurve.github.io/it/) · [Nederlands](https://dailycurve.github.io/nl/) · [Polski](https://dailycurve.github.io/pl/) · [Українська](https://dailycurve.github.io/uk/) · [Lietuvių](https://dailycurve.github.io/lt/) · [Türkçe](https://dailycurve.github.io/tr/) · [العربية](https://dailycurve.github.io/ar/) · [हिन्दी](https://dailycurve.github.io/hi/) · [Indonesia](https://dailycurve.github.io/id/) · [Tiếng Việt](https://dailycurve.github.io/vi/) · [ไทย](https://dailycurve.github.io/th/) · [日本語](https://dailycurve.github.io/ja/) · [한국어](https://dailycurve.github.io/ko/) · [繁體中文](https://dailycurve.github.io/zh-tw/)
 
 The files here are generated. The font DM Sans is used under the SIL Open Font License, see fonts/OFL.txt. All other rights reserved.
